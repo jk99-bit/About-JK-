@@ -1,0 +1,409 @@
+/* =========================================================
+   style.css - Joseph Kingsley Omane-Addo personal website
+   ========================================================= */
+
+
+/* ---------- 1. CSS VARIABLES ---------- */
+:root {
+  --bg-color: #f4f8f9;
+  --text-color: #1c2a31;
+  --primary-color: #0b7a75;
+  --btn-text: #ffffff;
+  --card-color: #ffffff;
+  --border-color: #cfdde1;
+  --error-color: #c62828;
+  --success-color: #2e7d32;
+  --font-main: "Segoe UI", Tahoma, Arial, sans-serif;
+  --max-width: 1100px;
+}
+
+/* Dark theme: script.js sets data-theme="dark" on <html> */
+[data-theme="dark"] {
+  --bg-color: #0f1a1f;
+  --text-color: #e4edf0;
+  --primary-color: #4fd1c5;
+  --btn-text: #0f1a1f;
+  --card-color: #17262d;
+  --border-color: #2c414a;
+  --error-color: #ff8a80;
+  --success-color: #81c784;
+}
+
+
+/* ---------- 2. RESET / BASE STYLES ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+a:hover,
+a:focus {
+  text-decoration: underline;
+}
+
+p {
+  margin-bottom: 1rem;
+}
+
+
+/* ---------- 3. HEADER & NAVIGATION (Flexbox) ---------- */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  background: var(--card-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.logo {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-right: auto;
+}
+
+.main-nav {
+  order: 3;
+}
+
+.nav-list {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.nav-list a {
+  display: block;
+  padding: 0.4rem 0;
+  color: var(--text-color);
+  font-weight: 500;
+}
+
+.nav-list a:hover,
+.nav-list a:focus {
+  color: var(--primary-color);
+}
+
+.nav-list a[aria-current="page"] {
+  color: var(--primary-color);
+  border-bottom: 2px solid var(--primary-color);
+}
+
+.menu-toggle {
+  display: none;
+}
+
+.menu-toggle,
+.theme-toggle {
+  padding: 0.5rem 0.9rem;
+  font: inherit;
+  color: var(--text-color);
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.menu-toggle:hover,
+.theme-toggle:hover {
+  border-color: var(--primary-color);
+}
+
+
+/* ---------- 4. SHARED COMPONENTS ---------- */
+main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1rem 1.5rem 3rem;
+}
+
+section {
+  padding: 2.5rem 0;
+}
+
+h1, h2, h3 {
+  line-height: 1.25;
+  margin-bottom: 0.75rem;
+}
+
+h1 {
+  font-size: 2.4rem;
+}
+
+h2 {
+  font-size: 1.7rem;
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--btn-text);
+  background: var(--primary-color);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn:hover,
+.btn:focus {
+  opacity: 0.85;
+  text-decoration: none;
+}
+
+
+/* ---------- 5. HERO SECTION ---------- */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.profile-img {
+  width: 280px;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--primary-color);
+}
+
+
+/* ---------- 6. ABOUT SECTION ---------- */
+.about {
+  max-width: 70ch;
+}
+
+
+/* ---------- 7. SKILLS SECTION (Grid) ---------- */
+.skills-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  list-style: none;
+}
+
+.skills-list li {
+  padding: 1rem;
+  text-align: center;
+  font-weight: 500;
+  background: var(--card-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+
+/* ---------- 8. CONTACT FORM ---------- */
+#contact-form {
+  max-width: 600px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.2rem;
+}
+
+label {
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 0.7rem;
+  font: inherit;
+  color: var(--text-color);
+  background: var(--card-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 1px;
+}
+
+/* Error state: script.js adds class "invalid" to the field */
+input.invalid,
+textarea.invalid {
+  border: 2px solid var(--error-color);
+}
+
+.error-message {
+  margin-top: 0.3rem;
+  min-height: 1.2em;
+  font-size: 0.9rem;
+  color: var(--error-color);
+}
+
+.form-status {
+  margin-top: 1rem;
+  font-weight: 600;
+  color: var(--success-color);
+}
+
+
+/* ---------- 9. PROJECTS PAGE ---------- */
+.page-intro {
+  padding-bottom: 0;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.project-card {
+  padding: 1rem;
+  background: var(--card-color);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+}
+
+.project-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  margin-bottom: 1rem;
+  border-radius: 6px;
+}
+
+.project-card:hover {
+  border-color: var(--primary-color);
+}
+
+.cta {
+  text-align: center;
+}
+
+
+/* ---------- 10. FOOTER ---------- */
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--card-color);
+  border-top: 1px solid var(--border-color);
+}
+
+.site-footer p {
+  margin-bottom: 0;
+}
+
+.site-footer nav a {
+  margin-left: 1rem;
+}
+
+
+/* ---------- 11. RESPONSIVE DESIGN ---------- */
+
+/* Tablet and smaller */
+@media (max-width: 768px) {
+
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .skills-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .main-nav {
+    display: none;
+    width: 100%;
+  }
+
+  /* script.js adds class "nav-open" to show the menu */
+  .main-nav.nav-open {
+    display: block;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .site-footer nav a {
+    margin: 0 0.5rem;
+  }
+}
+
+/* Phones */
+@media (max-width: 480px) {
+
+  main {
+    padding: 0.5rem 1rem 2rem;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  .profile-img {
+    width: 200px;
+    height: 200px;
+  }
+
+  .skills-list {
+    grid-template-columns: 1fr;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+}
